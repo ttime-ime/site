@@ -1,0 +1,61 @@
+name: Build and deploy site
+
+# The site is a Grav install rendered to static HTML. The download section
+# bakes in the newest ttime-ime/ttime release at build time, so the site is
+# rebuilt on every push, every few hours, and on demand. To rebuild the moment
+# a release is published, have the ttime release workflow run:
+#   gh workflow run pages.yml --repo ttime-ime/site
+# (needs a token with actions:write on this repo).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer
+          extensions: curl, mbstring, gd, dom, simplexml, yaml, zip, ctype, openssl
+
+      - name: Install Grav dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Render static site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # lifts the API rate limit for the release lookup
+        run: |
+          # A CNAME file means a custom domain, so the site lives at the root.
+          if [ -f CNAME ]; then BASE=""; else BASE="/${{ github.event.repository.name }}"; fi
+          BASE="$BASE" scripts/build-static.sh
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -27,3 +27,6 @@
 .idea/
 .vscode/
 *.swp
+
+# Static build output
+/dist/
