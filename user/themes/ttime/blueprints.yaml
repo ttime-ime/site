@@ -1,0 +1,14 @@
+name: T-Time
+slug: ttime
+type: theme
+version: 1.0.0
+description: 'Sombre, text-only theme for the T-Time site.'
+icon: moon-o
+author:
+  name: T-Time contributors
+license: MIT
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+form:
+  validation: loose
+  fields: {}

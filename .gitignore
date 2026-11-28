@@ -1,0 +1,29 @@
+# Grav runtime (never commit)
+/cache/*
+/logs/*
+/tmp/*
+/backup/*
+/images/*
+/assets/*
+!/cache/.gitkeep
+!/logs/.gitkeep
+!/tmp/.gitkeep
+!/backup/.gitkeep
+!/images/.gitkeep
+!/assets/.gitkeep
+
+# PHP dependencies (copy from a Grav release or run: composer install)
+/vendor/
+
+# Secrets and admin runtime data
+/user/accounts/
+/user/config/security.yaml
+/user/config/security-private.php
+/user/data/*
+!/user/data/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

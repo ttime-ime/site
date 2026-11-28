@@ -1,0 +1,14 @@
+title: T-Time
+author:
+  name: T-Time contributors
+metadata:
+  description: 'T-Time — a Tibetan input method for macOS, Windows and Linux. Type EWTS (Wylie) on an ordinary keyboard and get Tibetan Unicode.'
+home:
+  alias: '/home'
+pages:
+  theme: ttime
+  markdown:
+    extra: false
+  process:
+    markdown: true
+    twig: false

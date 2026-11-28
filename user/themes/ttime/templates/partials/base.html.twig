@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% if page.home %}{{ site.title }} — a Tibetan input method{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.metadata.description }}">
+  <link rel="stylesheet" href="{{ url('theme://css/ttime.css') }}">
+  <script src="{{ url('theme://js/site.js') }}" defer></script>
+</head>
+<body class="{{ page.header.body_classes }}">
+  <header class="site-header">
+    <a class="wordmark" href="{{ base_url_relative }}/">T-Time</a>
+    <nav aria-label="Main">
+      <a href="{{ base_url_relative }}/#download">Download</a>
+      <a href="{{ base_url_relative }}/linux">Linux</a>
+      <a href="https://github.com/ttime-ime/ttime">Source</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>T-Time is free software, licensed under MIT or Apache-2.0, at your option.
+      <a href="https://github.com/ttime-ime/ttime">github.com/ttime-ime/ttime</a></p>
+  </footer>
+</body>
+</html>

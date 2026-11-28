@@ -1,0 +1,19 @@
+name: GitHub Latest
+slug: github-latest
+type: plugin
+version: 1.0.0
+description: 'Resolves the newest T-Time release (release candidates included) and its download assets.'
+icon: github
+author:
+  name: T-Time contributors
+license: MIT
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin status
+      default: true
+      options: { 1: 'Enabled', 0: 'Disabled' }

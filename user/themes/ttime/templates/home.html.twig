@@ -1,0 +1,43 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+{{ page.content|raw }}
+
+<h2 id="download">Download</h2>
+{% set r = latest_release() %}
+{% if r.tag %}
+<p class="release-line">
+  <span class="tag">{{ r.tag }}</span>{% if r.prerelease %}<span class="badge">release candidate</span>{% endif %}
+  {% if r.date %} · {{ r.date|date('j F Y') }}{% endif %}
+  · <a href="{{ r.url }}">Release notes</a>
+  {% if r.assets['sha256sums'] %} · <a href="{{ r.assets['sha256sums'] }}">Checksums</a>{% endif %}
+</p>
+
+<div class="platforms">
+  <section class="platform" data-os="mac">
+    <img src="{{ url('theme://images/apple.svg') }}" alt="" width="34" height="34">
+    <div><h3>macOS</h3><p>Installer package (.pkg)</p><p class="suggested">Suggested for this computer</p></div>
+    {% if r.assets['macos'] %}<a class="btn" href="{{ r.assets['macos'] }}">Download</a>
+    {% else %}<span class="btn" aria-disabled="true">Not in this release yet</span>{% endif %}
+  </section>
+
+  <section class="platform" data-os="windows">
+    <img src="{{ url('theme://images/windows.svg') }}" alt="" width="34" height="34">
+    <div><h3>Windows</h3><p>Installer (.msi), Windows 10 and 11</p><p class="suggested">Suggested for this computer</p></div>
+    {% if r.assets['windows-x64'] %}<a class="btn" data-arch="x64" href="{{ r.assets['windows-x64'] }}">Download</a>
+    {% else %}<span class="btn" aria-disabled="true">Not in this release yet</span>{% endif %}
+    {% if r.assets['windows-arm64'] %}<p class="alt"><a data-arch="arm64" href="{{ r.assets['windows-arm64'] }}">Also: Windows on ARM</a></p>{% endif %}
+  </section>
+
+  <section class="platform" data-os="linux">
+    <img src="{{ url('theme://images/linux.svg') }}" alt="" width="34" height="34">
+    <div><h3>Linux</h3><p>Debian and Ubuntu package (.deb) for IBus</p><p class="suggested">Suggested for this computer</p></div>
+    {% if r.assets['linux-amd64'] %}<a class="btn" data-arch="x64" href="{{ r.assets['linux-amd64'] }}">Download</a>
+    {% else %}<span class="btn" aria-disabled="true">Not in this release yet</span>{% endif %}
+    <p class="alt">{% if r.assets['linux-arm64'] %}<a data-arch="arm64" href="{{ r.assets['linux-arm64'] }}">Also: arm64 .deb</a> · {% endif %}<a href="{{ base_url_relative }}/linux">Install instructions, Arch and other distributions</a></p>
+  </section>
+</div>
+<p class="note">Currently only release candidates are published; expect rough edges. After installing, add T-Time as an input source in your system's keyboard settings.</p>
+{% else %}
+<p>The release list could not be loaded just now. Downloads are on the <a href="https://github.com/ttime-ime/ttime/releases">releases page</a>.</p>
+{% endif %}
+{% endblock %}

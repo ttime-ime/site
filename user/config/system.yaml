@@ -1,0 +1,27 @@
+absolute_urls: false
+timezone: Europe/Paris
+default_locale: en
+pages:
+  theme: ttime
+  markdown:
+    extra: false
+  process:
+    markdown: true
+    twig: false
+cache:
+  enabled: true
+  check:
+    method: file
+twig:
+  cache: true
+  debug: false
+  auto_reload: true
+  autoescape: true
+assets:
+  css_pipeline: false
+  js_pipeline: false
+debugger:
+  enabled: false
+errors:
+  display: 0
+  log: true

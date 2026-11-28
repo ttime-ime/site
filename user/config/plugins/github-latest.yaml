@@ -1,0 +1,4 @@
+enabled: true
+repo: ttime-ime/ttime
+cache_seconds: 3600
+include_prereleases: true

@@ -1,0 +1,53 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+{% set r = latest_release() %}
+{% set ver = r.tag|trim('v', 'left') %}
+<section class="hero">
+  <h1>T-Time on Linux</h1>
+  <p class="lede">T-Time runs as an IBus engine, which covers GNOME and most other desktops. Fcitx5 is not supported yet.</p>
+</section>
+
+<h2 id="debian">Debian and Ubuntu</h2>
+{% if r.assets['linux-amd64'] %}
+<p>Download the package for your processor (<code>amd64</code> for most computers, <code>arm64</code> for ARM) from {{ r.tag }}, then install it. APT resolves the dependencies.</p>
+<p><a href="{{ r.assets['linux-amd64'] }}">ibus-ttime_{{ ver }}_amd64.deb</a>{% if r.assets['linux-arm64'] %} · <a href="{{ r.assets['linux-arm64'] }}">ibus-ttime_{{ ver }}_arm64.deb</a>{% endif %}{% if r.assets['sha256sums'] %} · <a href="{{ r.assets['sha256sums'] }}">SHA256SUMS</a>{% endif %}</p>
+<div class="linux-code"><pre id="cmd-deb"><code>sudo apt install ./ibus-ttime_{{ ver }}_amd64.deb
+ibus restart</code></pre><button type="button" data-copy="#cmd-deb">Copy</button></div>
+{% else %}
+<p class="callout">{% if r.tag %}The {{ r.tag }} release has no <code>.deb</code> files yet.{% else %}The release list could not be loaded.{% endif %} Packages will appear on the <a href="https://github.com/ttime-ime/ttime/releases">releases page</a>; until then, build from source (below).</p>
+{% endif %}
+
+<h3>APT repository (recommended)</h3>
+<p>Each release feeds a signed APT repository, so updates arrive with your other software. Run the commands in order.</p>
+<div class="linux-code"><pre id="cmd-apt"><code>curl -fsSL https://ttime-ime.github.io/ttime/gpg.key \
+  | sudo gpg --dearmor -o /usr/share/keyrings/ttime-archive-keyring.gpg
+echo 'deb [signed-by=/usr/share/keyrings/ttime-archive-keyring.gpg] https://ttime-ime.github.io/ttime unstable main' \
+  | sudo tee /etc/apt/sources.list.d/ttime.list
+sudo apt update
+sudo apt install ibus-ttime</code></pre><button type="button" data-copy="#cmd-apt">Copy</button></div>
+<p>To check the key, compare its fingerprint with <code>69D9 4D59 F1F7 BCA3 DC55  62FD 3CAD 28C1 B2A9 1DFB</code>:</p>
+<div class="linux-code"><pre id="cmd-fpr"><code>gpg --show-keys --with-fingerprint /usr/share/keyrings/ttime-archive-keyring.gpg</code></pre><button type="button" data-copy="#cmd-fpr">Copy</button></div>
+<p class="note">The <code>unstable</code> suite carries release candidates. The package needs a recent system (glibc 2.38 or newer, as in Ubuntu 24.04 or Debian 13).</p>
+
+<h2 id="arch">Arch Linux</h2>
+<p>There is no prebuilt Arch package. Build one from the tagged source; <code>makepkg</code> runs as your user, so read <code>packaging/arch/PKGBUILD</code> first.</p>
+<div class="linux-code"><pre id="cmd-arch"><code>sudo pacman -S --needed base-devel rust ibus gtk4 json-glib libx11
+git clone --branch {{ r.tag ?: 'v0.1.0-rc.7' }} https://github.com/ttime-ime/ttime.git
+cd ttime
+scripts/package-linux-arch.sh
+sudo pacman -U build/linux/ibus-ttime-*.pkg.tar.zst</code></pre><button type="button" data-copy="#cmd-arch">Copy</button></div>
+
+<h2 id="source">Other distributions</h2>
+<p>Install <a href="https://rustup.rs/">Rust</a>, a C compiler and the development packages for IBus, GTK 4 and json-glib (Fedora: <code>ibus-devel gtk4-devel json-glib-devel</code>), then install for your user only:</p>
+<div class="linux-code"><pre id="cmd-src"><code>git clone --branch {{ r.tag ?: 'v0.1.0-rc.7' }} https://github.com/ttime-ime/ttime.git
+cd ttime
+scripts/build-linux-ibus.sh
+scripts/install-linux-ibus.sh
+ibus restart</code></pre><button type="button" data-copy="#cmd-src">Copy</button></div>
+<p class="note">If <code>ibus list-engine | grep -i ttime</code> shows nothing, see the <a href="https://github.com/ttime-ime/ttime/blob/main/linux/README.md">Linux README</a> for how to point IBus at the user component directory.</p>
+
+<h2 id="enable">Turn it on</h2>
+<p>Open Settings → Keyboard → Input Sources, add <strong>T-Time</strong> (listed under Tibetan), and switch to it from the input menu. If it is not listed, log out and back in. Settings (toolbar, start mode, accents, Sanskrit suggestions) are in the input menu while T-Time is active.</p>
+
+<p class="note"><a href="{{ base_url_relative }}/#download">← Back to downloads</a></p>
+{% endblock %}
