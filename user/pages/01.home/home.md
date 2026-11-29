@@ -9,15 +9,18 @@ process:
 
 <section class="hero">
   <h1>T-Time</h1>
-  <p class="lede">A Tibetan input method. Type EWTS (Wylie) on an ordinary keyboard and get Tibetan Unicode, in any application.</p>
+  <p class="lede">T-Time is an open-source Tibetan input method using the Extended Wylie Transliteration Scheme (EWTS). Concieved in October 2026, T-Time is currently in alpha.</p>
 </section>
 
 <h2>Features</h2>
 <ul class="features">
-  <li><strong>EWTS typing.</strong> Type in Latin letters; the syllable stays underlined until you press Space, which commits it with a tsheg.</li>
-  <li><strong>Tibetan and Latin together.</strong> Tap left Shift to switch between the two without changing input source.</li>
-  <li><strong>Symbols and Stacker.</strong> A floating toolbar opens palettes for rarer signs and for building stacks letter by letter.</li>
-  <li><strong>Sanskrit in IAST.</strong> In Latin mode, hold a letter for its diacritic variants, or type the start of a word and choose a completion.</li>
+  <li><strong>EWTS typing.</strong> Live conversion, as you type, from Latin letters (Wylie) to Tibetan script.</li>
+  <li><strong>Tibetan–Wylie convertor.</strong> Bidirectional conversion of selected text via text service (macOS only).</li>
+  <li><strong>Direct (Latin) input toggle.</strong> Tap left Shift to switch between scripts.</li>
+  <li><strong>Symbols palette.</strong> Double tap right Shift to open a palette for signs and symbols.</li>
+  <li><strong>Sanskrit stacker.</strong> A table of letters for composing Sanskrit stacks and learning how to type them in EWTS.</li>
+  <li><strong>Sanskrit assist.</strong> In direct input (Latin) mode, hold a letter for its diacritic variants. As you type, word completion candidates are also suggested based on the beginning of each word.</li>
+  <li><strong>Dictionary.</strong> Double tap right shift also for rapid access to an in-app version of Christian Steinert's full <a href="https://dictionary.christian-steinert.de/">Tibetan-English-Sanskrit Dictionary</a>. Don't agree? Add your own definitions and notes to be displayed alongside his dictionaries, for your eyes only.</li>
   <li><strong>One engine, three systems.</strong> macOS, Windows and Linux (IBus) share the same Rust core, so they behave alike.</li>
-  <li><strong>Free software.</strong> MIT or Apache-2.0, as you prefer.</li>
+  <li><strong>Free and open source.</strong> To what you like with the software and sourcecode, within the limits of the MIT and Apache-2.0 liscences.</li>
 </ul>
