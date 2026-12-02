@@ -43,8 +43,12 @@ class GithubLatestPlugin extends Plugin
             'macos'       => '/-macos\.pkg$/i',
             'windows-x64' => '/-windows-(x64|x86_64)\.msi$/i',
             'windows-arm64' => '/-windows-arm64\.msi$/i',
-            'linux-amd64' => '/_amd64\.deb$/i',
-            'linux-arm64' => '/_arm64\.deb$/i',
+            // IBus packages keep the plain names; the Fcitx5 ones and the RPM and Arch
+            // files have their own, so a release with all of them links the right file.
+            'linux-amd64' => '/^ibus-ttime_.*_amd64\.deb$/i',
+            'linux-arm64' => '/^ibus-ttime_.*_arm64\.deb$/i',
+            'fcitx5-amd64' => '/^fcitx5-ttime_.*_amd64\.deb$/i',
+            'fcitx5-arm64' => '/^fcitx5-ttime_.*_arm64\.deb$/i',
             'sha256sums'  => '/^SHA256SUMS$/',
         ];
     }
