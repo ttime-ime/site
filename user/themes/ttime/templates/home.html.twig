@@ -30,10 +30,8 @@
 
   <section class="platform" data-os="linux">
     <img src="{{ url('theme://images/linux.svg') }}" alt="" width="34" height="34">
-    <div><h3>Linux</h3><p>Debian and Ubuntu package (.deb) for IBus; Fedora, Arch and Fcitx5 on the install page</p><p class="suggested">Suggested for this computer</p></div>
-    {% if r.assets['linux-amd64'] %}<a class="btn" data-arch="x64" href="{{ r.assets['linux-amd64'] }}">Download</a>
-    {% else %}<span class="btn" aria-disabled="true">Not in this release yet</span>{% endif %}
-    <p class="alt">{% if r.assets['linux-arm64'] %}<a data-arch="arm64" href="{{ r.assets['linux-arm64'] }}">Also: arm64 .deb (IBus)</a> · {% endif %}<a href="{{ base_url_relative }}/linux">Install instructions: Fedora, Arch, Fcitx5 and other distributions</a></p>
+    <div><h3>Linux</h3><p>Package repositories for Debian, Ubuntu, Fedora and Arch</p><p class="suggested">Suggested for this computer</p></div>
+    <a class="btn" href="{{ base_url_relative }}/linux">Install</a>
   </section>
 </div>
 <p class="note">Currently only release candidates are published; expect rough edges. After installing, add T-Time as an input source in your system's keyboard settings.</p>

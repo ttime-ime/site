@@ -17,9 +17,9 @@ document.addEventListener('DOMContentLoaded', function () {
       list.insertBefore(card, list.firstChild);
     }
 
-    // On Windows and Linux, swap the primary and alternative builds for ARM.
+    // On Windows, swap the primary and alternative builds for ARM.
     var uad = navigator.userAgentData;
-    if (card && (os === 'windows' || os === 'linux') && uad && uad.getHighEntropyValues) {
+    if (card && os === 'windows' && uad && uad.getHighEntropyValues) {
       uad.getHighEntropyValues(['architecture']).then(function (h) {
         if (!/arm/i.test(h.architecture || '')) return;
         var primary = card.querySelector('.btn[data-arch="x64"]');
